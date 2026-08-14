@@ -150,11 +150,16 @@ function ruleBasedDiacritize(word) {
       return stem + diacSuffix;
     }
   }
-  // Fallback: put a fatha on every consonant that lacks a diacritic.
+  // Fallback: put a fatha on every consonant, but skip alef and the long
+  // vowels ya/waw (which act as matres lectionis) unless they are not vowels.
   let out = "";
   for (const ch of word) {
     if (isArabicChar(ch)) {
-      out += ch + "\u064E"; // fatha
+      if (ch === "\u0627" || ch === "\u064A" || ch === "\u0648" || ch === "\u0621") {
+        out += ch;
+      } else {
+        out += ch + "\u064E"; // fatha
+      }
     } else {
       out += ch;
     }

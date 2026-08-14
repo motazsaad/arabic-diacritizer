@@ -7,38 +7,45 @@
   <title>مشكِّل النصوص العربية | Arabic Diacritizer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
   <header class="header">
-    <h1>مشكِّل النصوص العربية</h1>
-    <p>أضف الحركات (التشكيل) إلى النص العربي تلقائياً داخل المتصفح</p>
+    <div class="topbar">
+      <a href="https://motazsaad.github.io/" class="home-link" data-i18n="home">← العودة إلى الصفحة الرئيسية</a>
+      <div class="lang-switch">
+        <button class="lang-btn" data-lang="ar" aria-pressed="true">العربية</button>
+        <button class="lang-btn" data-lang="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+    <h1 data-i18n="title">مشكِّل النصوص العربية</h1>
+    <p data-i18n="subtitle">أضف الحركات (التشكيل) إلى النص العربي تلقائياً داخل المتصفح</p>
   </header>
 
   <main class="container">
     <section class="controls">
       <textarea id="input" class="area" placeholder="الصق هنا نصاً بدون تشكيل، مثلاً: هذا هو بيتي الجميل الكبير"></textarea>
       <div class="actions">
-        <button id="diacritize" class="btn primary">شكِّل النص</button>
-        <button id="clear" class="btn">مسح</button>
-        <button id="copy" class="btn">نسخ النتيجة</button>
+        <button id="diacritize" class="btn primary" data-i18n="diacritize">شكِّل النص</button>
+        <button id="clear" class="btn" data-i18n="clear">مسح</button>
+        <button id="copy" class="btn" data-i18n="copy">نسخ النتيجة</button>
         <label class="checkbox">
           <input type="checkbox" id="preserveDiacritics" checked />
-          الحفاظ على التشكيل الموجود
+          <span data-i18n="preserve">الحفاظ على التشكيل الموجود</span>
         </label>
       </div>
     </section>
 
     <section class="output">
-      <h2>النتيجة</h2>
+      <h2 data-i18n="result">النتيجة</h2>
       <div id="output" class="result" dir="rtl" lang="ar"></div>
       <p id="status" class="status"></p>
     </section>
 
     <section class="about">
-      <h2>حول المشروع</h2>
-      <p>
+      <h2 data-i18n="aboutTitle">حول المشروع</h2>
+      <p data-i18n="aboutText">
         نسخة أولية تعتمد على قاموس للكلمات الشائعة ومجموعة قواعد لاحقة (مثل ال التعريف
         ونهايات الفعل المضارع). الجودة غير مثالية مقارنة بالنماذج العصبية، ويمكن تطويرها
         بإضافة قاموس أكبر أو دمج نموذج تعلّم عميق يعمل داخل المتصفح.
@@ -47,10 +54,11 @@
   </main>
 
   <footer class="footer">
-    <p>© 2026 · Arabic Diacritizer · <a href="https://github.com/motazsaad/arabic-diacritizer">GitHub</a></p>
+    <p>© 2026 · <span data-i18n="footerName">مشكِّل النصوص العربية</span> · <a href="https://github.com/motazsaad/arabic-diacritizer">GitHub</a></p>
   </footer>
 
   <script src="js/diacritizer.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

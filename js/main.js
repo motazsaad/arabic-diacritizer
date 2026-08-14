@@ -6,18 +6,19 @@ const clearBtn = document.getElementById('clear');
 const copyBtn = document.getElementById('copy');
 const preserveChk = document.getElementById('preserveDiacritics');
 
+const currentLang = () => document.documentElement.lang;
+
 function run() {
   const text = input.value.trim();
   if (!text) {
     outputEl.textContent = '';
-    statusEl.textContent = 'أدخل نصاً أولاً.';
+    statusEl.textContent = I18N[currentLang()].empty;
     return;
   }
   const result = diacritizeText(text, preserveChk.checked);
   outputEl.textContent = result;
-  const before = normalize(text).length;
-  const after = diacritizeText(normalize(text), false).length;
-  statusEl.textContent = `تم تشكيل ${before} حرفاً.` + (after > before ? '' : '');
+  const count = normalize(text).length;
+  statusEl.textContent = count + ' ' + I18N[currentLang()].charsDiacritized;
 }
 
 diacritizeBtn.addEventListener('click', run);
@@ -31,11 +32,12 @@ clearBtn.addEventListener('click', () => {
 
 copyBtn.addEventListener('click', async () => {
   if (!outputEl.textContent) return;
+  const t = I18N[currentLang()];
   try {
     await navigator.clipboard.writeText(outputEl.textContent);
-    statusEl.textContent = 'تم النسخ إلى الحافظة.';
+    statusEl.textContent = t.copied;
   } catch {
-    statusEl.textContent = 'تعذّر النسخ في هذا المتصفح.';
+    statusEl.textContent = t.copyFailed;
   }
 });
 
